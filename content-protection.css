@@ -1,0 +1,71 @@
+/* FINAL CONTENT PROTECTION LAYER
+   Discourages casual copying, selection, dragging, saving and printing.
+   Browser screenshots and developer tools cannot be made impossible on a public website. */
+html.content-protected,
+html.content-protected body{
+  -webkit-touch-callout:none!important;
+  -webkit-tap-highlight-color:transparent;
+}
+html.content-protected body,
+html.content-protected body *:not(input):not(textarea):not(select):not(option):not([contenteditable="true"]){
+  -webkit-user-select:none!important;
+  -moz-user-select:none!important;
+  -ms-user-select:none!important;
+  user-select:none!important;
+}
+html.content-protected img,
+html.content-protected svg,
+html.content-protected picture,
+html.content-protected canvas,
+html.content-protected video{
+  -webkit-user-drag:none!important;
+  user-drag:none!important;
+}
+html.content-protected input,
+html.content-protected textarea,
+html.content-protected select,
+html.content-protected option,
+html.content-protected [contenteditable="true"]{
+  -webkit-user-select:text!important;
+  user-select:text!important;
+}
+#contentProtectionToast{
+  position:fixed;
+  z-index:2147483647;
+  left:50%;
+  bottom:max(22px,env(safe-area-inset-bottom));
+  max-width:min(92vw,520px);
+  padding:12px 17px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:999px;
+  background:rgba(5,14,27,.94);
+  color:#f7fbff;
+  box-shadow:0 18px 60px rgba(0,0,0,.35);
+  backdrop-filter:blur(18px) saturate(130%);
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  font:800 12px/1.35 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  text-align:center;
+  opacity:0;
+  transform:translate(-50%,18px) scale(.98);
+  pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+}
+#contentProtectionToast.is-visible{
+  opacity:1;
+  transform:translate(-50%,0) scale(1);
+}
+@media (prefers-reduced-motion:reduce){
+  #contentProtectionToast{transition:none}
+}
+@media print{
+  html.content-protected body{background:#fff!important;min-height:100vh!important}
+  html.content-protected body>*{display:none!important}
+  html.content-protected body::before{
+    content:"© Priyantha Harispaththuwa Tennege — protected professional portfolio. Printing is disabled.";
+    display:block!important;
+    padding:48px!important;
+    color:#101827!important;
+    background:#fff!important;
+    font:800 18px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+  }
+}

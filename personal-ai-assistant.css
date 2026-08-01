@@ -1,0 +1,27 @@
+.pai-root{position:fixed;right:22px;bottom:22px;z-index:1200;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.pai-launcher{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 19px;border:1px solid rgba(82,231,225,.42);border-radius:999px;background:linear-gradient(135deg,#4d8dff,#875cff 58%,#36cfc9);color:#fff;font-weight:850;box-shadow:0 18px 50px rgba(29,78,216,.36);cursor:pointer;transition:width .28s ease,padding .28s ease,gap .28s ease,transform .2s ease,box-shadow .2s ease}
+.pai-launcher:hover,.pai-launcher:focus-visible{transform:translateY(-2px);box-shadow:0 22px 58px rgba(29,78,216,.46)}
+.pai-launcher-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);font-size:16px}
+.pai-launcher-label{max-width:180px;overflow:hidden;white-space:nowrap;opacity:1;transition:max-width .28s ease,opacity .2s ease}
+.pai-root.pai-compact .pai-launcher{width:54px;padding:0;gap:0;justify-content:center}
+.pai-root.pai-compact .pai-launcher-label{max-width:0;opacity:0}
+.pai-invite{position:absolute;right:0;bottom:70px;width:min(360px,calc(100vw - 28px));padding:18px;border:1px solid var(--line2);border-radius:22px;background:color-mix(in srgb,var(--bg) 90%,transparent);color:var(--ink);box-shadow:0 22px 70px rgba(0,0,0,.28);backdrop-filter:blur(18px)}
+.pai-invite[hidden],.pai-panel[hidden]{display:none}
+.pai-invite-close{position:absolute;right:10px;top:8px;border:0;background:transparent;color:var(--muted);font-size:22px;cursor:pointer}
+.pai-invite strong{display:block;padding-right:24px;font-size:16px}.pai-invite p{margin:8px 0 14px;color:var(--muted);font-size:13px;line-height:1.55}
+.pai-invite-actions{display:flex;gap:8px}.pai-action{min-height:38px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-weight:800;cursor:pointer}.pai-action.primary{border:0;background:linear-gradient(135deg,#4d8dff,#875cff);color:#fff}
+.pai-panel{position:absolute;right:0;bottom:70px;display:grid;grid-template-rows:auto 1fr auto;width:min(400px,calc(100vw - 28px));height:min(650px,calc(100vh - 110px));overflow:hidden;border:1px solid var(--line2);border-radius:28px;background:color-mix(in srgb,var(--bg) 95%,transparent);color:var(--ink);box-shadow:0 28px 90px rgba(0,0,0,.36);backdrop-filter:blur(22px)}
+.pai-header{display:flex;align-items:center;gap:12px;padding:16px 17px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(77,141,255,.16),rgba(135,92,255,.15))}
+.pai-avatar{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,#4d8dff,#875cff,#36cfc9);color:#fff;font-weight:950}.pai-heading{display:grid;flex:1}.pai-heading strong{font-size:15px}.pai-heading small{margin-top:2px;color:var(--muted);font-size:11px}
+.pai-header button{width:36px;height:36px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font-size:21px;cursor:pointer}
+.pai-messages{overflow-y:auto;padding:17px;scroll-behavior:smooth}.pai-message{max-width:88%;margin:0 0 11px;padding:12px 14px;border:1px solid var(--line);border-radius:17px 17px 17px 5px;background:rgba(255,255,255,.045);font-size:13px;line-height:1.55}.pai-message.user{margin-left:auto;border:0;border-radius:17px 17px 5px 17px;background:linear-gradient(135deg,#397eea,#7850df);color:#fff}
+.pai-options{display:grid;gap:8px;margin:12px 0 3px}.pai-option{padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:rgba(77,141,255,.07);color:var(--ink);text-align:left;font-weight:780;cursor:pointer}.pai-option:hover{border-color:rgba(82,231,225,.5);background:rgba(82,231,225,.09)}
+.pai-footer{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}.pai-footer input{min-width:0;flex:1;height:43px;padding:0 13px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.04);color:var(--ink);outline:none}.pai-footer input:focus{border-color:#4d8dff}.pai-send{width:43px;border:0;border-radius:13px;background:linear-gradient(135deg,#4d8dff,#875cff);color:#fff;font-size:18px;cursor:pointer}
+html[data-theme="light"] .pai-panel,html[data-theme="light"] .pai-invite{background:rgba(255,255,255,.96)}
+@media(max-width:620px){.pai-root{right:14px;bottom:14px}.pai-launcher{width:56px;height:56px;padding:0;justify-content:center}.pai-launcher-label{display:none}.pai-panel{position:fixed;inset:10px;width:auto;height:auto;max-height:none;border-radius:22px}.pai-invite{position:fixed;right:14px;bottom:82px}.pai-root.pai-open .pai-launcher{display:none}}
+@media(prefers-reduced-motion:reduce){.pai-launcher,.pai-messages{transition:none;scroll-behavior:auto}}
+body.pai-modal-open{overflow:hidden}
+@media(max-width:620px){
+  body.pai-modal-open .mobile-dock{opacity:0!important;pointer-events:none!important;transform:translateY(120%)!important}
+  .pai-root.pai-open{right:0;bottom:0}
+}

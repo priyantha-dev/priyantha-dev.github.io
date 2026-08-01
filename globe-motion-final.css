@@ -1,0 +1,207 @@
+/* TRUE SOLAR-SYSTEM GLOBE MOTION
+   - WebGL Earth rotates around its own vertical axis.
+   - Country labels use an inner orbit while social and AI icons share a balanced outer orbit.
+   - Every badge remains upright and clickable while travelling around the Earth. */
+
+.globe-stage-global.motion-orbit-ready{
+  --country-orbit-width:66%;
+  --country-orbit-height:58%;
+  --middle-orbit-width:82%;
+  --middle-orbit-height:73%;
+  --social-orbit-width:97%;
+  --social-orbit-height:88%;
+  perspective:1100px!important;
+  isolation:isolate!important;
+}
+
+.globe-stage-global.motion-orbit-ready .geo-orbit,
+.globe-stage-global.motion-orbit-ready .global-social-orbit,
+.globe-stage-global.motion-orbit-ready .ai-tools-orbit{
+  position:absolute!important;
+  inset:0!important;
+  overflow:visible!important;
+  contain:none!important;
+  pointer-events:none!important;
+  z-index:30!important;
+}
+
+.globe-stage-global.motion-orbit-ready .geo-node,
+.globe-stage-global.motion-orbit-ready .orbit-logo,
+.globe-stage-global.motion-orbit-ready .ai-tool{
+  position:absolute!important;
+  left:0!important;
+  top:0!important;
+  right:auto!important;
+  bottom:auto!important;
+  margin:0!important;
+  opacity:var(--motion-opacity,1)!important;
+  transform:translate3d(var(--motion-x,0px),var(--motion-y,0px),var(--motion-z,0px))
+            scale(var(--motion-depth-scale,1))!important;
+  transform-origin:center center!important;
+  animation:none!important;
+  transition:border-color .2s ease,box-shadow .2s ease,
+             background-color .2s ease,filter .2s ease,scale .2s ease!important;
+  will-change:transform,opacity!important;
+  backface-visibility:hidden!important;
+  pointer-events:auto!important;
+  scale:1;
+}
+
+.globe-stage-global.motion-orbit-ready .geo-node:hover,
+.globe-stage-global.motion-orbit-ready .orbit-logo:hover,
+.globe-stage-global.motion-orbit-ready .orbit-logo:focus-visible,
+.globe-stage-global.motion-orbit-ready .ai-tool:hover{
+  scale:1.10;
+  filter:brightness(1.12) saturate(1.08)!important;
+  border-color:rgba(92,158,255,.72)!important;
+  box-shadow:0 20px 44px rgba(4,17,38,.30),
+             0 0 0 1px rgba(92,158,255,.18) inset!important;
+}
+
+/* The real rotating Earth. The original PNG remains underneath as a fallback. */
+.globe-stage-global .globe-canvas{
+  display:block;
+  position:absolute!important;
+  left:50%!important;
+  top:49%!important;
+  z-index:14!important;
+  width:41%!important;
+  height:auto!important;
+  aspect-ratio:1!important;
+  transform:translate(-50%,-50%) translateY(var(--motion-globe-y,0px)) scale(var(--motion-globe-scale,1))!important;
+  transform-origin:center center!important;
+  filter:drop-shadow(0 29px 44px rgba(0,0,0,.34)) saturate(1.04)!important;
+  opacity:0;
+  transition:opacity .35s ease!important;
+  pointer-events:none!important;
+  will-change:transform!important;
+}
+html[data-theme="light"] .globe-stage-global .globe-canvas{
+  filter:drop-shadow(0 28px 42px rgba(39,72,112,.28)) saturate(1.03)!important;
+}
+.globe-stage-global.canvas-globe-ready .globe-canvas{opacity:1!important}
+.globe-stage-global.canvas-globe-ready .globe-picture-clear{
+  opacity:0!important;
+  visibility:hidden!important;
+}
+
+/* Static-image fallback: centred and upright, with only a small float. */
+.globe-stage-global.motion-orbit-ready .globe-picture-clear{
+  width:41%!important;
+  transform:translate(-50%,-50%) translateY(var(--motion-globe-y,0px)) scale(var(--motion-globe-scale,1))!important;
+  animation:none!important;
+  transform-origin:center center!important;
+  will-change:transform,opacity!important;
+  backface-visibility:hidden!important;
+  transition:opacity .35s ease!important;
+}
+
+/* Three visible orbital paths: moving countries, a decorative middle path and moving digital icons. */
+.globe-stage-global.motion-orbit-ready .globe-ring-one{
+  width:var(--country-orbit-width)!important;
+  height:var(--country-orbit-height)!important;
+  border-style:solid!important;
+}
+.globe-stage-global.motion-orbit-ready .globe-ring-two{
+  width:var(--middle-orbit-width)!important;
+  height:var(--middle-orbit-height)!important;
+  border-style:dashed!important;
+}
+.globe-stage-global.motion-orbit-ready .globe-ring-three{
+  width:var(--social-orbit-width)!important;
+  height:var(--social-orbit-height)!important;
+  border-style:solid!important;
+}
+.globe-stage-global.motion-orbit-ready .globe-ring-one,
+.globe-stage-global.motion-orbit-ready .globe-ring-two,
+.globe-stage-global.motion-orbit-ready .globe-ring-three{
+  animation:none!important;
+  transform:translate(-50%,-50%) rotate(var(--motion-ring-rotation,0deg))!important;
+  transform-origin:center center!important;
+  will-change:transform!important;
+  pointer-events:none!important;
+}
+
+/* The Earth itself is the centre; remove the older artificial centre dot. */
+.globe-stage-global.motion-orbit-ready::after{display:none!important;content:none!important}
+
+.globe-stage-global.motion-orbit-ready .orbit-logo span{z-index:100!important}
+.globe-stage-global.motion-orbit-paused .globe-ring{filter:brightness(1.18)!important}
+
+/* Compact AI-tool planets; title appears on hover/focus. */
+.globe-stage-global.motion-orbit-ready .ai-tool{
+  width:50px!important;
+  height:50px!important;
+  min-height:50px!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  border-radius:16px!important;
+}
+.globe-stage-global.motion-orbit-ready .ai-tool img{width:28px!important;height:28px!important}
+.globe-stage-global.motion-orbit-ready .ai-tool b{
+  display:block!important;
+  position:absolute!important;
+  left:50%!important;
+  top:calc(100% + 7px)!important;
+  transform:translateX(-50%) translateY(-3px)!important;
+  padding:5px 8px!important;
+  border:1px solid var(--line)!important;
+  border-radius:999px!important;
+  background:rgba(5,16,29,.96)!important;
+  color:#eff6ff!important;
+  white-space:nowrap!important;
+  font-size:9px!important;
+  font-weight:850!important;
+  line-height:1.1!important;
+  opacity:0!important;
+  pointer-events:none!important;
+  transition:opacity .18s ease,transform .18s ease!important;
+}
+html[data-theme="light"] .globe-stage-global.motion-orbit-ready .ai-tool b{
+  background:rgba(255,255,255,.98)!important;
+  color:#14233a!important;
+  border-color:#d5dee9!important;
+}
+.globe-stage-global.motion-orbit-ready .ai-tool:hover b,
+.globe-stage-global.motion-orbit-ready .ai-tool:focus-within b{
+  opacity:1!important;
+  transform:translateX(-50%) translateY(0)!important;
+}
+
+
+@media (max-width:820px) and (min-width:621px){
+  .globe-stage-global.motion-orbit-ready .orbit-logo{
+    width:46px!important;height:46px!important;border-radius:15px!important;
+  }
+  .globe-stage-global.motion-orbit-ready .orbit-logo img{width:27px!important;height:27px!important}
+  .globe-stage-global.motion-orbit-ready .ai-tool{
+    width:44px!important;height:44px!important;min-height:44px!important;border-radius:14px!important;
+  }
+  .globe-stage-global.motion-orbit-ready .ai-tool img{width:25px!important;height:25px!important}
+  .globe-stage-global.motion-orbit-ready .geo-node{padding:5px 8px!important;gap:5px!important}
+}
+
+@media (max-width:620px){
+  .globe-stage-global .globe-canvas,
+  .globe-stage-global.motion-orbit-ready .globe-picture-clear{width:43%!important}
+  .globe-stage-global.motion-orbit-ready .ai-tool{
+    width:34px!important;
+    height:34px!important;
+    min-height:34px!important;
+    border-radius:11px!important;
+  }
+  .globe-stage-global.motion-orbit-ready .ai-tool img{width:21px!important;height:21px!important}
+  .globe-stage-global.motion-orbit-ready .ai-tool b{display:none!important}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .globe-stage-global.motion-orbit-ready .geo-node,
+  .globe-stage-global.motion-orbit-ready .orbit-logo,
+  .globe-stage-global.motion-orbit-ready .ai-tool,
+  .globe-stage-global.motion-orbit-ready .globe-picture-clear,
+  .globe-stage-global.motion-orbit-ready .globe-canvas,
+  .globe-stage-global.motion-orbit-ready .globe-ring{
+    transition:none!important;
+  }
+}

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /
+Disallow: credential-record.html
+
+Sitemap: https://priyantha-dev.github.iositemap.xml

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Claude">
+  <rect width="64" height="64" rx="18" fill="#f0e5d8"/>
+  <g fill="#c15f3c">
+    <path d="M32 10l3.6 11.7L46 15.2l-6.6 10.2L52 27l-12.6 2.1 8.3 9.8-10.8-6.5L39 46l-7-11.5L25 46l2.1-13.6-10.8 6.5 8.3-9.8L12 27l12.6-1.6L18 15.2l10.4 6.5z"/>
+    <circle cx="32" cy="28" r="7" fill="#f0e5d8"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+PRIYANTHA PORTFOLIO — FINAL GITHUB PAGES PACKAGE (98 FILES)
+
+WHAT IS INCLUDED
+- Dark theme opens first; the visitor's manual theme choice is remembered.
+- English, Polish and Russian pages are included.
+- Browser-language detection sends Polish browsers to PL, Russian browsers to RU, and other browsers to EN on the first visit.
+- Manual language choice is remembered.
+- Tamil is included in the visible language list.
+- Globe rotates on its own axis; country labels and social/tool icons orbit around it.
+- CV and cover-letter links open the document section.
+- Text selection, ordinary copy, right-click, image drag, save and print shortcuts are restricted.
+
+UPLOAD STEPS
+1. Extract this ZIP on your computer.
+2. Open your GitHub repository: priyantha-dev/priyantha-dev.github.io
+3. Click Add file > Upload files.
+4. Open the extracted folder named priyantha-dev.github.io-main.
+5. Select ALL 98 files inside that folder and drag them into GitHub.
+6. Commit the changes.
+7. Wait 1–3 minutes, open the website, then press Ctrl+F5 once.
+
+IMPORTANT
+- Upload the 98 files INSIDE the folder, not the ZIP file and not the outer folder itself.
+- index.html, pl.html and ru.html must remain in the repository root.
+- Keep all CSS, JavaScript, SVG, PNG, JPG and PDF files in the same repository root.
+- GitHub's web uploader asks for fewer than 100 files; this package contains exactly 98 files.
+- A public website cannot be made completely screenshot-proof or Developer-Tools-proof, but ordinary copying and saving are restricted.

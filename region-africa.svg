@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Africa">
+  <defs><linearGradient id="g" x1="8" y1="8" x2="56" y2="56"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#ef6c4d"/></linearGradient></defs>
+  <rect width="64" height="64" rx="18" fill="url(#g)"/>
+  <path d="M20 17l8-5 11 2 8 8-2 9-6 6-3 13-7-4-3-9-6-5-3-9z" fill="#fff" opacity=".94"/>
+  <text x="32" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="700" fill="#fff">AFRICA</text>
+</svg>

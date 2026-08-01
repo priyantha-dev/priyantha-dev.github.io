@@ -1,0 +1,25 @@
+{
+  "name": "Priyantha - International Recruitment & Talent Acquisition Portfolio",
+  "short_name": "HT Priyantha",
+  "description": "Multilingual portfolio focused on international recruitment, talent acquisition, sourcing, screening, candidate communication, documentation, mobility and onboarding.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050505",
+  "theme_color": "#050505",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "en"
+}
